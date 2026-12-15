@@ -131,6 +131,7 @@ $wgShowExceptionDetails = true;
 $wgGroupPermissions['reapers']['delete'] = true;
 
 ## https://www.mediawiki.org/wiki/Manual:Configuring_file_uploads
+#$wgVerifyMimeType = false;  # for ESP32 `.bin` firmware
 $wgFileExtensions[] = 'pdf';
 $wgFileExtensions[] = 'svg';
 $wgFileExtensions = array_diff( $wgFileExtensions, array ('gif') );
@@ -140,6 +141,7 @@ $wgFileExtensions[] = 'csv';
 $wgFileExtensions[] = 'uf2';
 $wgFileExtensions[] = 'mpy';
 $wgFileExtensions[] = 'sid';
+$wgFileExtensions[] = 'bin';
 
 ## https://www.mediawiki.org/wiki/Extension:Renameuser
 #wfLoadExtension( 'Renameuser' );

@@ -11,5 +11,3 @@ for f in /run/secrets/*.env; do
     echo $v | grep -q ^API_GATEWAY || export $v
   done
 done
-entrypoint_log "$self: Result:"
-env | sort | sed "s/^/ - /"

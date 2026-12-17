@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import logging
+import ssl
 
 from contextlib import closing
 from functools import cached_property
@@ -36,7 +37,11 @@ class ClientConnection(IMAP4_SSL):
     def __init__(self, client: Client):
         logger.info("Connecting to %s:%d", client.host, client.port)
         try:
-            super().__init__(host=client.host, port=client.port)
+            super().__init__(
+                host=client.host,
+                port=client.port,
+                ssl_context=ssl.create_default_context(),
+            )
             d("Authenticating")
             must(self.login(client.user, client.password))
 

@@ -1,16 +1,4 @@
 services:
-  ollama-connector:
-    image: gbenson/hive-ollama
-    init: true
-    restart: unless-stopped
-    networks:
-      - message-bus
-      - ollama-connector
-    secrets:
-      - rabbitmq.env
-    profiles:
-      - disabled
-
   ollama:
     image: ollama/ollama
     init: true
